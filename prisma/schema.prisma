@@ -1,0 +1,343 @@
+// ClipForge Prisma Schema
+// Provider: PostgreSQL | ORM: Prisma 5
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Auth (NextAuth v5 adapter) ────────────────────────────────────────────
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─── Users ─────────────────────────────────────────────────────────────────
+
+enum Plan {
+  FREE
+  PRO
+  TEAM
+}
+
+model User {
+  id               String          @id @default(cuid())
+  name             String?
+  email            String?         @unique
+  emailVerified    DateTime?
+  image            String?
+  plan             Plan            @default(FREE)
+  storageUsedBytes BigInt          @default(0)
+  // ── Stripe billing ──────────────────────────────────────────────────
+  stripeCustomerId      String?    @unique
+  stripeSubscriptionId  String?    @unique
+  stripePriceId         String?
+  stripeCurrentPeriodEnd DateTime?
+  // ────────────────────────────────────────────────────────────────────
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  deletedAt        DateTime?       // soft-delete for GDPR Art. 17
+
+  accounts         Account[]
+  sessions         Session[]
+  projects         Project[]
+  brandTemplates   BrandTemplate[]
+  teamMemberships  TeamMember[]
+}
+
+// ─── Teams ─────────────────────────────────────────────────────────────────
+
+enum TeamRole {
+  OWNER
+  EDITOR
+  VIEWER
+}
+
+model Team {
+  id        String       @id @default(cuid())
+  name      String
+  logoUrl   String?
+  createdAt DateTime     @default(now())
+  members   TeamMember[]
+  invites   TeamInvite[]
+  projects  Project[]
+}
+
+model TeamMember {
+  id        String   @id @default(cuid())
+  teamId    String
+  userId    String
+  role      TeamRole @default(VIEWER)
+  createdAt DateTime @default(now())
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([teamId, userId])
+}
+
+// ─── Projects ──────────────────────────────────────────────────────────────
+
+enum SourceType {
+  YOUTUBE_URL
+  DIRECT_UPLOAD
+}
+
+enum ProjectStatus {
+  PENDING
+  INGESTING
+  TRANSCRIBING
+  ANALYZING
+  READY
+  FAILED
+}
+
+model Project {
+  id            String        @id @default(cuid())
+  userId        String
+  teamId        String?
+  title         String
+  sourceUrl     String?
+  sourceType    SourceType
+  videoDuration Int?          // seconds
+  thumbnailUrl  String?
+  status        ProjectStatus @default(PENDING)
+  errorMessage  String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  deletedAt     DateTime?
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  team       Team?       @relation(fields: [teamId], references: [id])
+  transcript Transcript?
+  clips      Clip[]
+  jobLogs    JobLog[]
+}
+
+// ─── Transcripts ───────────────────────────────────────────────────────────
+
+model Transcript {
+  id        String   @id @default(cuid())
+  projectId String   @unique
+  language  String   @default("en")
+  // Stored as JSON: Array<{ word: string; start: number; end: number; confidence: number }>
+  words     Json
+  fullText  String   @db.Text
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// ─── Clips ─────────────────────────────────────────────────────────────────
+
+enum AspectRatio {
+  RATIO_9_16
+  RATIO_1_1
+  RATIO_16_9
+}
+
+enum ClipStatus {
+  PENDING
+  PROCESSING
+  DONE
+  FAILED
+}
+
+model Clip {
+  id              String      @id @default(cuid())
+  projectId       String
+  title           String
+  hook            String      @db.Text
+  startSec        Float
+  endSec          Float
+  score           Float       @default(0)  // AI virality score 0–100
+  aspectRatio     AspectRatio @default(RATIO_9_16)
+  cloudinaryUrl   String?
+  thumbnailUrl    String?
+  // Captions: Array<{ word: string; start: number; end: number }>
+  captions        Json?
+  captionStyle    Json?       // { font, color, animation, size, position }
+  brollSegments   Json?       // Array<{ pexelsId, startSec, endSec, url }>
+  voiceoverUrl    String?
+  brandTemplateId String?
+  status          ClipStatus  @default(PENDING)
+  errorMessage    String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  project        Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  brandTemplate  BrandTemplate?  @relation(fields: [brandTemplateId], references: [id])
+  scheduledPosts ScheduledPost[]
+  audioProfile   AudioProfile?
+  analytics      ClipAnalytic[]
+}
+
+// ─── Brand Templates ───────────────────────────────────────────────────────
+
+model BrandTemplate {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  logoUrl      String?
+  primaryColor String   @default("#6366f1")
+  fontFamily   String   @default("Inter")
+  fontColor    String   @default("#ffffff")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clips Clip[]
+}
+
+// ─── Social Calendar ───────────────────────────────────────────────────────
+
+enum Platform {
+  YOUTUBE_SHORTS
+  TIKTOK
+  INSTAGRAM_REELS
+  LINKEDIN
+  TWITTER_X
+}
+
+enum PostStatus {
+  SCHEDULED
+  PUBLISHED
+  FAILED
+}
+
+model ScheduledPost {
+  id          String     @id @default(cuid())
+  clipId      String
+  platform    Platform
+  scheduledAt DateTime
+  publishedAt DateTime?
+  status      PostStatus @default(SCHEDULED)
+  errorMsg    String?
+  createdAt   DateTime   @default(now())
+
+  clip Clip @relation(fields: [clipId], references: [id], onDelete: Cascade)
+}
+
+// ─── Job Queue Audit Log ───────────────────────────────────────────────────
+
+enum JobType {
+  INGEST
+  TRANSCRIBE
+  ANALYZE
+  CLIP
+  CAPTIONS
+  REFRAME
+  VOICEOVER
+  AUDIO_CLEAN
+  BRAND_APPLY
+}
+
+enum JobStatus {
+  PENDING
+  ACTIVE
+  COMPLETED
+  FAILED
+  DEAD
+}
+
+model JobLog {
+  id        String    @id @default(cuid())
+  projectId String
+  jobType   JobType
+  bullJobId String?
+  status    JobStatus @default(PENDING)
+  attempt   Int       @default(0)
+  error     String?   @db.Text
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+// ─── Team Invites ──────────────────────────────────────────────────────────
+
+enum InviteStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+}
+
+model TeamInvite {
+  id        String       @id @default(cuid())
+  teamId    String
+  email     String
+  role      TeamRole     @default(EDITOR)
+  token     String       @unique @default(cuid())
+  status    InviteStatus @default(PENDING)
+  expiresAt DateTime
+  createdAt DateTime     @default(now())
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+}
+
+// ─── Audio Profile ─────────────────────────────────────────────────────────
+
+model AudioProfile {
+  id              String   @id @default(cuid())
+  clipId          String   @unique
+  noiseReduction  Float    @default(0.21) // 0–1
+  normalizeVolume Boolean  @default(true)
+  highPassHz      Int      @default(80)   // cut rumble below this Hz
+  lowPassHz       Int      @default(16000)
+  cleanedUrl      String?  // Cloudinary URL of cleaned audio/video
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  clip Clip @relation(fields: [clipId], references: [id], onDelete: Cascade)
+}
+
+// ─── Analytics ────────────────────────────────────────────────────────────
+
+model ClipAnalytic {
+  id         String   @id @default(cuid())
+  clipId     String
+  platform   Platform
+  views      Int      @default(0)
+  likes      Int      @default(0)
+  shares     Int      @default(0)
+  comments   Int      @default(0)
+  recordedAt DateTime @default(now())
+
+  clip Clip @relation(fields: [clipId], references: [id], onDelete: Cascade)
+}
+

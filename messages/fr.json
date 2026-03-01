@@ -1,0 +1,91 @@
+{
+    "nav": {
+        "dashboard": "Tableau de bord",
+        "projects": "Projets",
+        "calendar": "Calendrier",
+        "templates": "Modèles",
+        "analytics": "Statistiques",
+        "settings": "Paramètres",
+        "signIn": "Se connecter",
+        "signOut": "Se déconnecter"
+    },
+    "landing": {
+        "hero": {
+            "headline": "Transformez Vos Vidéos en Clips Viraux",
+            "subheadline": "Remixage alimenté par IA pour TikTok, YouTube Shorts, Instagram Reels et plus encore.",
+            "cta": "Commencer gratuitement",
+            "ctaSub": "Sans carte de crédit"
+        },
+        "features": {
+            "analyze": {
+                "title": "Détection IA de Clips",
+                "desc": "GPT-4o trouve vos meilleurs moments automatiquement ou depuis votre prompt personnalisé."
+            },
+            "captions": {
+                "title": "Sous-titres Automatiques",
+                "desc": "Sous-titres animés mot par mot, incrustés directement dans votre clip."
+            },
+            "reframe": {
+                "title": "Recadrage Intelligent",
+                "desc": "Conversion automatique en 9:16, 1:1 ou 16:9 selon la plateforme."
+            },
+            "broll": {
+                "title": "Insertion de B-Roll",
+                "desc": "Recherchez et insérez des B-rolls libres de droits depuis Pexels en quelques secondes."
+            },
+            "voiceover": {
+                "title": "Voix IA",
+                "desc": "Générez une voix professionnelle à partir de n'importe quel texte avec 6 styles de voix."
+            },
+            "calendar": {
+                "title": "Calendrier Social",
+                "desc": "Planifiez et publiez directement sur TikTok, YouTube, Instagram et LinkedIn."
+            }
+        }
+    },
+    "dashboard": {
+        "title": "Tableau de bord",
+        "newProject": "Nouveau Projet",
+        "noProjects": "Aucun projet pour l'instant. Commencez par téléverser une vidéo.",
+        "status": {
+            "pending": "En attente",
+            "ingesting": "Téléchargement",
+            "transcribing": "Transcription",
+            "analyzing": "Analyse",
+            "ready": "Prêt",
+            "failed": "Échec"
+        }
+    },
+    "project": {
+        "new": {
+            "title": "Nouveau Projet",
+            "sourceLabel": "Source Vidéo",
+            "urlPlaceholder": "Collez une URL YouTube ou Vimeo...",
+            "uploadLabel": "Ou téléversez un fichier vidéo",
+            "modeLabel": "Mode Clip",
+            "modeAuto": "Automatique (l'IA choisit les meilleurs moments)",
+            "modeCustom": "Prompt personnalisé",
+            "promptPlaceholder": "Ex. : trouvez des moments sur la productivité",
+            "aspectRatioLabel": "Format d'image par défaut",
+            "submit": "Analyser la Vidéo",
+            "analyzing": "Analyse en cours..."
+        }
+    },
+    "clip": {
+        "editor": {
+            "captions": "Sous-titres",
+            "broll": "B-Roll",
+            "voiceover": "Voix Off",
+            "reframe": "Format d'image",
+            "brand": "Marque",
+            "export": "Exporter MP4",
+            "schedule": "Planifier la publication"
+        }
+    },
+    "errors": {
+        "generic": "Une erreur est survenue. Veuillez réessayer.",
+        "invalidUrl": "Veuillez entrer une URL YouTube ou Vimeo valide.",
+        "fileTooLarge": "Le fichier dépasse la taille maximale autorisée.",
+        "processingFailed": "Le traitement a échoué. Vous pouvez réessayer depuis la page du projet."
+    }
+}

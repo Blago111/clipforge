@@ -1,0 +1,91 @@
+{
+    "nav": {
+        "dashboard": "Painel",
+        "projects": "Projetos",
+        "calendar": "Calendário",
+        "templates": "Modelos",
+        "analytics": "Análises",
+        "settings": "Configurações",
+        "signIn": "Entrar",
+        "signOut": "Sair"
+    },
+    "landing": {
+        "hero": {
+            "headline": "Transforme Vídeos Longos em Clipes Virais",
+            "subheadline": "Repurposing com IA para TikTok, YouTube Shorts, Instagram Reels e muito mais.",
+            "cta": "Comece Gratuitamente",
+            "ctaSub": "Não é necessário cartão de crédito"
+        },
+        "features": {
+            "analyze": {
+                "title": "Detecção de Clipes por IA",
+                "desc": "O GPT-4o encontra seus melhores momentos automaticamente ou a partir do seu prompt personalizado."
+            },
+            "captions": {
+                "title": "Legendas Automáticas",
+                "desc": "Legendas animadas por palavra gravadas diretamente no seu clipe."
+            },
+            "reframe": {
+                "title": "Reencadramento Inteligente",
+                "desc": "Converte automaticamente para 9:16, 1:1 ou 16:9 para qualquer plataforma."
+            },
+            "broll": {
+                "title": "Inserção de B-Roll",
+                "desc": "Pesquise e insira B-rolls livres de royalties do Pexels em segundos."
+            },
+            "voiceover": {
+                "title": "Narração por IA",
+                "desc": "Gere uma narração profissional a partir de qualquer texto com 6 estilos de voz."
+            },
+            "calendar": {
+                "title": "Calendário Social",
+                "desc": "Agende e publique diretamente no TikTok, YouTube, Instagram e LinkedIn."
+            }
+        }
+    },
+    "dashboard": {
+        "title": "Painel",
+        "newProject": "Novo Projeto",
+        "noProjects": "Nenhum projeto ainda. Comece fazendo upload de um vídeo.",
+        "status": {
+            "pending": "Pendente",
+            "ingesting": "Baixando",
+            "transcribing": "Transcrevendo",
+            "analyzing": "Analisando",
+            "ready": "Pronto",
+            "failed": "Falhou"
+        }
+    },
+    "project": {
+        "new": {
+            "title": "Novo Projeto",
+            "sourceLabel": "Fonte de Vídeo",
+            "urlPlaceholder": "Cole a URL do YouTube ou Vimeo...",
+            "uploadLabel": "Ou faça upload de um arquivo de vídeo",
+            "modeLabel": "Modo de Clipe",
+            "modeAuto": "Automático (IA escolhe os melhores momentos)",
+            "modeCustom": "Prompt Personalizado",
+            "promptPlaceholder": "ex.: Encontre momentos sobre dicas de produtividade",
+            "aspectRatioLabel": "Proporção Padrão",
+            "submit": "Analisar Vídeo",
+            "analyzing": "Analisando..."
+        }
+    },
+    "clip": {
+        "editor": {
+            "captions": "Legendas",
+            "broll": "B-Roll",
+            "voiceover": "Narração",
+            "reframe": "Proporção",
+            "brand": "Marca",
+            "export": "Exportar MP4",
+            "schedule": "Agendar Publicação"
+        }
+    },
+    "errors": {
+        "generic": "Algo deu errado. Por favor, tente novamente.",
+        "invalidUrl": "Por favor, insira uma URL válida do YouTube ou Vimeo.",
+        "fileTooLarge": "O arquivo excede o tamanho máximo permitido.",
+        "processingFailed": "O processamento falhou. Você pode tentar novamente na página do projeto."
+    }
+}

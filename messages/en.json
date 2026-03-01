@@ -1,0 +1,73 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "calendar": "Calendar",
+    "templates": "Templates",
+    "analytics": "Analytics",
+    "settings": "Settings",
+    "signIn": "Sign In",
+    "signOut": "Sign Out"
+  },
+  "landing": {
+    "hero": {
+      "headline": "Turn Long Videos Into Viral Clips",
+      "subheadline": "AI-powered repurposing for TikTok, YouTube Shorts, Instagram Reels & more.",
+      "cta": "Start for Free",
+      "ctaSub": "No credit card required"
+    },
+    "features": {
+      "analyze": { "title": "AI Clip Detection", "desc": "GPT-4o finds your best moments automatically or from your custom prompt." },
+      "captions": { "title": "Auto Captions", "desc": "Word-level animated captions burned directly into your clip." },
+      "reframe": { "title": "Smart Reframing", "desc": "Automatically converts to 9:16, 1:1, or 16:9 for any platform." },
+      "broll": { "title": "B-Roll Insertion", "desc": "Search and insert royalty-free B-roll from Pexels in seconds." },
+      "voiceover": { "title": "AI Voice-Over", "desc": "Generate a professional voice-over from any text with 6 voice styles." },
+      "calendar": { "title": "Social Calendar", "desc": "Schedule and publish directly to TikTok, YouTube, Instagram & LinkedIn." }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "newProject": "New Project",
+    "noProjects": "No projects yet. Start by uploading a video.",
+    "status": {
+      "pending": "Pending",
+      "ingesting": "Downloading",
+      "transcribing": "Transcribing",
+      "analyzing": "Analyzing",
+      "ready": "Ready",
+      "failed": "Failed"
+    }
+  },
+  "project": {
+    "new": {
+      "title": "New Project",
+      "sourceLabel": "Video Source",
+      "urlPlaceholder": "Paste YouTube or Vimeo URL...",
+      "uploadLabel": "Or upload a video file",
+      "modeLabel": "Clip Mode",
+      "modeAuto": "Hands-Free (AI chooses best moments)",
+      "modeCustom": "Custom Prompt",
+      "promptPlaceholder": "e.g. Find moments about productivity tips",
+      "aspectRatioLabel": "Default Aspect Ratio",
+      "submit": "Analyze Video",
+      "analyzing": "Analyzing..."
+    }
+  },
+  "clip": {
+    "editor": {
+      "captions": "Captions",
+      "broll": "B-Roll",
+      "voiceover": "Voice-Over",
+      "reframe": "Aspect Ratio",
+      "brand": "Brand",
+      "export": "Export MP4",
+      "schedule": "Schedule Post"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "invalidUrl": "Please enter a valid YouTube or Vimeo URL.",
+    "fileTooLarge": "File exceeds the maximum allowed size.",
+    "processingFailed": "Processing failed. You can retry from the project page."
+  }
+}

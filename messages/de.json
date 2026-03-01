@@ -1,0 +1,91 @@
+{
+    "nav": {
+        "dashboard": "Dashboard",
+        "projects": "Projekte",
+        "calendar": "Kalender",
+        "templates": "Vorlagen",
+        "analytics": "Analysen",
+        "settings": "Einstellungen",
+        "signIn": "Anmelden",
+        "signOut": "Abmelden"
+    },
+    "landing": {
+        "hero": {
+            "headline": "Lange Videos in virale Clips verwandeln",
+            "subheadline": "KI-gestütztes Repurposing für TikTok, YouTube Shorts, Instagram Reels & mehr.",
+            "cta": "Kostenlos starten",
+            "ctaSub": "Keine Kreditkarte erforderlich"
+        },
+        "features": {
+            "analyze": {
+                "title": "KI-Clip-Erkennung",
+                "desc": "GPT-4o findet automatisch deine besten Momente oder folgt deinem eigenen Prompt."
+            },
+            "captions": {
+                "title": "Auto-Untertitel",
+                "desc": "Wortgenaue animierte Untertitel direkt in deinen Clip gebrannt."
+            },
+            "reframe": {
+                "title": "Intelligentes Reframing",
+                "desc": "Automatische Konvertierung in 9:16, 1:1 oder 16:9 für jede Plattform."
+            },
+            "broll": {
+                "title": "B-Roll-Insertion",
+                "desc": "Suche und füge lizenzfreie B-Rolls von Pexels in Sekunden ein."
+            },
+            "voiceover": {
+                "title": "KI-Sprachausgabe",
+                "desc": "Professionellen Sprecher aus beliebigem Text mit 6 Stimmstilen generieren."
+            },
+            "calendar": {
+                "title": "Social-Kalender",
+                "desc": "Direkt zu TikTok, YouTube, Instagram & LinkedIn planen und veröffentlichen."
+            }
+        }
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "newProject": "Neues Projekt",
+        "noProjects": "Noch keine Projekte. Beginne mit dem Hochladen eines Videos.",
+        "status": {
+            "pending": "Ausstehend",
+            "ingesting": "Wird geladen",
+            "transcribing": "Wird transkribiert",
+            "analyzing": "Wird analysiert",
+            "ready": "Fertig",
+            "failed": "Fehlgeschlagen"
+        }
+    },
+    "project": {
+        "new": {
+            "title": "Neues Projekt",
+            "sourceLabel": "Videoquelle",
+            "urlPlaceholder": "YouTube- oder Vimeo-URL einfügen...",
+            "uploadLabel": "Oder eine Videodatei hochladen",
+            "modeLabel": "Clip-Modus",
+            "modeAuto": "Automatisch (KI wählt die besten Momente)",
+            "modeCustom": "Eigener Prompt",
+            "promptPlaceholder": "z.B. Finde Momente über Produktivitätstipps",
+            "aspectRatioLabel": "Standard-Seitenverhältnis",
+            "submit": "Video analysieren",
+            "analyzing": "Wird analysiert..."
+        }
+    },
+    "clip": {
+        "editor": {
+            "captions": "Untertitel",
+            "broll": "B-Roll",
+            "voiceover": "Sprachausgabe",
+            "reframe": "Seitenverhältnis",
+            "brand": "Brand",
+            "export": "MP4 exportieren",
+            "schedule": "Beitrag planen"
+        }
+    },
+    "errors": {
+        "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+        "invalidUrl": "Bitte gib eine gültige YouTube- oder Vimeo-URL ein.",
+        "fileTooLarge": "Die Datei überschreitet die maximal zulässige Größe.",
+        "processingFailed": "Verarbeitung fehlgeschlagen. Du kannst es von der Projektseite aus erneut versuchen."
+    }
+}
